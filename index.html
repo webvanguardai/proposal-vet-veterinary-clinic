@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal for Vet Veterinary Clinic — Web Vanguard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0A0A0A;
+            --surface: #141414;
+            --surface-2: #1C1C1C;
+            --copper: #D4956B;
+            --copper-light: #E8B894;
+            --text: #F0EDE8;
+            --text-muted: #8A8A8A;
+            --border: #2A2A2A;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .hero .badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--copper);
+            border: 1px solid var(--copper);
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+        }
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+        .hero h1 span { color: var(--copper); }
+        .hero p {
+            font-size: 17px;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+        section:last-of-type { border-bottom: none; }
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--copper);
+            margin-bottom: 12px;
+        }
+        h2 {
+            font-size: 26px;
+            font-weight: 600;
+            margin-bottom: 28px;
+        }
+
+        /* Pain points */
+        .pain-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+        .pain-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pain-card h3 .num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: var(--copper);
+            color: var(--bg);
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .pain-card p { color: var(--text-muted); font-size: 15px; }
+
+        /* Demo */
+        .demo-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+        }
+        .demo-block p { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; max-width: 520px; margin-left: auto; margin-right: auto; }
+        .demo-block .btn {
+            display: inline-block;
+            background: var(--copper);
+            color: var(--bg);
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        .demo-block .btn:hover { background: var(--copper-light); }
+
+        /* Deliverables */
+        .deliverables {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 14px;
+        }
+        .deliverable {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .deliverable .icon { margin-right: 8px; }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .price-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            position: relative;
+        }
+        .price-card.featured { border-color: var(--copper); }
+        .price-card.featured::before {
+            content: 'Recommended';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--copper);
+            color: var(--bg);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+        .price-card h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+        .price-card .price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--copper);
+            margin-bottom: 4px;
+        }
+        .price-card .price span { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+        .price-card .note { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+        .price-card ul { list-style: none; }
+        .price-card ul li {
+            padding: 8px 0;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+        }
+        .price-card ul li::before { content: '✓ '; color: var(--copper); font-weight: 700; }
+
+        /* CTA */
+        .cta-section { text-align: center; padding: 70px 0; }
+        .cta-section h2 { margin-bottom: 12px; }
+        .cta-section p { color: var(--text-muted); margin-bottom: 28px; font-size: 16px; }
+        .cta-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: opacity 0.2s;
+        }
+        .btn-wa:hover { opacity: 0.9; }
+        .btn-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            color: var(--text);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s;
+        }
+        .btn-email:hover { border-color: var(--copper); }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        footer a { color: var(--copper); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="badge">Personalized Proposal</div>
+        <h1>A new website for<br><span>Vet Veterinary Clinic</span></h1>
+        <p>We visited your current site and built something that better represents the quality of care you provide in Al Barsha.</p>
+    </div>
+
+    <!-- What We Noticed -->
+    <section>
+        <div class="section-label">What We Noticed</div>
+        <h2>Three things holding your clinic back online</h2>
+
+        <div class="pain-card">
+            <h3><span class="num">1</span> Your website is a pet food store, not a clinic</h3>
+            <p>Your site at vetclinicuae.com is built on Shopify and focuses entirely on selling prescription diets (Royal Canin, Trovet, Calibra). Someone looking for a vet in Al Barsha lands on a product catalog — not a clinic page with services, team, or hours.</p>
+        </div>
+
+        <div class="pain-card">
+            <h3><span class="num">2</span> Services page is empty</h3>
+            <p>The "Vet Services" link leads to a page with no actual service descriptions — just a repeating emergency phone number banner. A potential client can't find what treatments you offer, pricing, or how to book an appointment.</p>
+        </div>
+
+        <div class="pain-card">
+            <h3><span class="num">3</span> No online booking, no WhatsApp, no Google Maps</h3>
+            <p>There's no way to book an appointment online. No WhatsApp click-to-chat button (despite this being Dubai, where WhatsApp is the default). No embedded Google Maps to help pet owners find your clinic in Al Barsha.</p>
+        </div>
+    </section>
+
+    <!-- What We Built -->
+    <section>
+        <div class="section-label">What We Built</div>
+        <h2>A demo designed around your clinic</h2>
+
+        <div class="demo-block">
+            <p>A modern, mobile-first website that puts your veterinary services front and center — with booking, WhatsApp integration, and everything a pet owner in Dubai expects.</p>
+            <a href="https://paws-care-vet.vercel.app" target="_blank" class="btn">View Live Demo →</a>
+        </div>
+    </section>
+
+    <!-- What's Included -->
+    <section>
+        <div class="section-label">What's Included</div>
+        <h2>Everything your clinic website needs</h2>
+
+        <div class="deliverables">
+            <div class="deliverable"><span class="icon">📱</span> Mobile-first design</div>
+            <div class="deliverable"><span class="icon">💬</span> WhatsApp click-to-chat</div>
+            <div class="deliverable"><span class="icon">📅</span> Online booking form</div>
+            <div class="deliverable"><span class="icon">📍</span> Google Maps embed</div>
+            <div class="deliverable"><span class="icon">🔍</span> SEO optimization</div>
+            <div class="deliverable"><span class="icon">🏥</span> Services showcase</div>
+            <div class="deliverable"><span class="icon">👨‍⚕️</span> Team profiles section</div>
+            <div class="deliverable"><span class="icon">⭐</span> Client testimonials</div>
+            <div class="deliverable"><span class="icon">⚡</span> Fast load speed</div>
+            <div class="deliverable"><span class="icon">🌐</span> Custom domain setup</div>
+            <div class="deliverable"><span class="icon">🔧</span> 30 days free support</div>
+            <div class="deliverable"><span class="icon">📊</span> Google Analytics</div>
+        </div>
+    </section>
+
+    <!-- Investment -->
+    <section>
+        <div class="section-label">Investment</div>
+        <h2>Simple, transparent pricing</h2>
+
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Launch</h3>
+                <div class="price">3,000 <span>AED</span></div>
+                <div class="note">One-time payment</div>
+                <ul>
+                    <li>Up to 5 pages</li>
+                    <li>Mobile-responsive design</li>
+                    <li>WhatsApp integration</li>
+                    <li>Google Maps embed</li>
+                    <li>Basic SEO setup</li>
+                    <li>Contact form</li>
+                    <li>30-day support</li>
+                </ul>
+            </div>
+            <div class="price-card featured">
+                <h3>Growth</h3>
+                <div class="price">4,500 <span>AED</span></div>
+                <div class="note">One-time payment</div>
+                <ul>
+                    <li>Up to 10 pages</li>
+                    <li>Everything in Launch</li>
+                    <li>Online booking system</li>
+                    <li>Google Business optimization</li>
+                    <li>Advanced SEO + blog setup</li>
+                    <li>Testimonials section</li>
+                    <li>Analytics dashboard</li>
+                    <li>60-day support</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Interested? Let's talk.</h2>
+        <p>No pressure, no commitment — just a quick conversation about your clinic's online presence.</p>
+        <div class="cta-buttons">
+            <a href="https://wa.me/971585324519?text=Hi%2C%20I%20saw%20the%20proposal%20for%20Vet%20Veterinary%20Clinic" class="btn-wa">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.694-6.42-1.886l-.244-.157-3.069 1.028 1.028-3.069-.157-.244A9.96 9.96 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                WhatsApp Us
+            </a>
+            <a href="mailto:hello@webvanguard.co?subject=Vet%20Veterinary%20Clinic%20Proposal" class="btn-email">
+                ✉️ hello@webvanguard.co
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <div class="container">
+        <p><a href="https://webvanguard.co" target="_blank">Web Vanguard</a> · Dubai, UAE · Prepared April 2026</p>
+    </div>
+</footer>
+
+</body>
+</html>
